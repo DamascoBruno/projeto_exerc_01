@@ -1,0 +1,155 @@
+/* 1. Global Reset & Animations */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+    background: linear-gradient(-45deg, #71a5f5, #d9c2f7, #a2c2e1, #b8a7d1);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    background-attachment: fixed;
+    color: #333;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+section {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    width: 100%;
+    max-width: 650px;
+    margin-bottom: 32px;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* Animação de entrada escalonada */
+    opacity: 0;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+section:nth-child(1) { animation-delay: 0.1s; }
+section:nth-child(2) { animation-delay: 0.3s; }
+section:nth-child(3) { animation-delay: 0.5s; }
+
+section:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* 4. Títulos e Identidade Visual */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: slideUp 0.6s ease-out;
+}
+
+header h1 {
+    font-size: 3rem;
+    color: #291a2c;
+    letter-spacing: -1px;
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    color: #34495e;
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+}
+
+section h2::before {
+    content: '';
+    width: 6px;
+    height: 28px;
+    background: #4a90e2;
+    margin-right: 15px;
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+/* Diversidade de cores para as barras laterais dos títulos */
+section:nth-of-type(even) h2::before {
+    background: #a29bfe;
+}
+
+/* 5. Inputs e Interatividade */
+input[type="text"], 
+input[type="number"] {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0 20px 0;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    border-color: #4a90e2;
+    background: #fff;
+    box-shadow: 0 0 15px rgba(74, 144, 226, 0.2);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* Botões com Feedback Tátil */
+input[type="button"],
+input[type="reset"] {
+    background: linear-gradient(135deg, #4a90e2, #357abd);
+    border: none;
+    padding: 14px 28px;
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+    transition: all 0.3s active;
+    margin-right: 10px;
+}
+
+input[type="button"]:hover,
+input[type="reset"]:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+}
+
+input[type="button"]:active,
+input[type="reset"]:active {
+    transform: scale(0.95);
+}
+
+input[type="reset"] {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+}
